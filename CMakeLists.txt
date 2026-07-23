@@ -241,6 +241,10 @@ if (WIN32)
     add_definitions(
         -D_WIN32_WINNT=0x0A00   # Minimum system requirement: Windows 10
         -D_WIN32=1              # Define _WIN32 for platform specific code
+        -DWIN32_LEAN_AND_MEAN   # Keep windows.h from pulling in winsock.h v1,
+                                # which conflicts with winsock2.h regardless of
+                                # include order (libusb.h drags in windows.h
+                                # ahead of remote.h/win32_socket.h in some TUs)
     )
 
     link_libraries(ws2_32)      # Link Windows-Socket library

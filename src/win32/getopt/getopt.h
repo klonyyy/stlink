@@ -7,16 +7,11 @@
 extern "C" {
 #endif
 
-#if defined(_MSC_VER)
-// These may be used to initialize structures and it fails with MSVC
+// These are used to initialize static/global struct option arrays, so they
+// must be compile-time constants rather than extern variables.
 #define no_argument 0
 #define required_argument  1
 #define optional_argument  2
-#else
-extern const int32_t no_argument;
-extern const int32_t required_argument;
-extern const int32_t optional_argument;
-#endif
 
 extern char* optarg;
 extern int32_t optind, opterr, optopt;

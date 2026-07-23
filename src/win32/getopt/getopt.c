@@ -4,12 +4,6 @@
 
 #include "getopt.h"
 
-#if !defined(_MSC_VER)
-const int32_t no_argument = 0;
-const int32_t required_argument = 1;
-const int32_t optional_argument = 2;
-#endif
-
 char* optarg;
 int32_t optopt;
 int32_t optind = 1; // The variable optind [...] shall be initialized to 1 by the system

@@ -21,7 +21,7 @@
 #include <errno.h>
 
 #if defined(_WIN32)
-#include <windows.h>
+#include "win32/win32_socket.h"
 #else
 #include <unistd.h>
 #include <fcntl.h>
